@@ -59,3 +59,15 @@ Resolves every open question in PLAN.md §2 and records other choices. Syntax ch
 - Environments are `Rc<RefCell<Env>>` scope chains (plan §6 choice). Closures keep their defining env alive, so a closure stored in the env it captures forms an `Rc` cycle that is leaked. Acceptable for an MVP interpreter run; revisit with a GC or arena if needed.
 - Spans use character indices, not byte offsets, so columns stay correct after non-ASCII text.
 - `Interpreter<W: Write>` owns its output sink. Tests capture into `Vec<u8>`; the REPL keeps one interpreter for persistent globals.
+
+## Language server (`langz-lsp`)
+
+LSP.md §4/§9 left several choices open; these are the decisions taken for the MVP.
+
+- **Dependencies: hand-rolled, still zero runtime deps.** Rather than adding `lsp-server` + `lsp-types` + `serde_json`, the server owns a minimal JSON parser/serializer (`src/bin/langz_lsp/json.rs`) and the `Content-Length` framing (`connection.rs`). Reason: the project's core value is **zero runtime dependencies** (this file, top), and adding three crates to the package would leak them into the `langz` binary and library too. Cost is a few hundred lines of owned JSON, covered by unit tests. Revisit only if the server grows beyond JSON-RPC-lite.
+- **Placement A — self-contained binary.** All LSP code lives under `src/bin/langz-lsp.rs` + `src/bin/langz_lsp/` (`mod.rs`, `json.rs`, `connection.rs`, `documents.rs`, `convert.rs`, `server.rs`). The `langz` library and interpreter are untouched and gain no LSP types. The binary is wired via an explicit `[[bin]] name = "langz-lsp"` in `Cargo.toml`.
+- **Full document sync** (`change: 1`), not incremental. Simpler and correct for MVP; incremental sync is in the LSP.md §8 backlog.
+- **Static only.** Diagnostics come from `langz::parse` (which runs `langz::lexer::tokenize` first); the interpreter is never run, so no runtime errors surface. One diagnostic per document because the parser stops at the first error.
+- **Span → LSP mapping** is centralised in `src/bin/langz_lsp/convert.rs::LineIndex`, which builds a per-line char index and converts character offsets to 0-based line + 0-based **UTF-16** columns. This is the only place columns are computed; unit tests pin non-ASCII (`"héllo 😀"`, emoji = 2 UTF-16 units).
+- **Protocol hygiene.** stdout is the protocol channel only; all logging goes to stderr. `exit` returns 0 after `shutdown` and 1 otherwise. Diagnostics carry the document version so a stale publish cannot overwrite a newer one.
+- **No interpreter changes.** No edits to `src/lexer.rs`, `src/parser.rs`, `src/interpreter.rs`, `src/error.rs`, etc.

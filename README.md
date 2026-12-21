@@ -71,7 +71,7 @@ yap("in 10 years you'll be", age + 10)
 ```
 
 Full grammar: [docs/grammar.md](docs/grammar.md). Design choices: [docs/decisions.md](docs/decisions.md).
-Editor integration (planned): [LSP.md](LSP.md).
+Editor integration: [LSP.md](LSP.md).
 
 ## Errors
 
@@ -89,7 +89,21 @@ Lex and parse errors start with `oof 💀`; runtime errors start with `bruh 💀
 
 ## Editor setup (LSP)
 
-`langz-lsp` is a planned standalone language server for `.lz` files (live
-lex/parse diagnostics over stdio). It is **not implemented yet** — see
-[LSP.md](LSP.md) for the design and milestones. When it lands, an editor points
-its LSP client at the `langz-lsp` binary for language id `langz` with `.lz` files.
+`langz-lsp` is a standalone language server for `.lz` files: it speaks LSP over
+stdio and shows live **lex/parse** diagnostics (no execution). `cargo build
+--release` produces it at `target/release/langz-lsp`; it is a separate binary
+so the interpreter keeps zero runtime dependencies (see [LSP.md](LSP.md) §4).
+
+Point any LSP client at the binary for language id `langz` with `.lz` files.
+For example, in Neovim's `init.lua`:
+
+```lua
+vim.filetype.add({ extension = { lz = "langz" } })
+vim.lsp.start({
+  cmd = { "/path/to/lang-z/target/release/langz-lsp" },
+  root_dir = vim.fn.getcwd(),
+})
+```
+
+Server capability summary: full document sync, UTF-16 positions, one
+diagnostic per document (the parser stops at the first error).

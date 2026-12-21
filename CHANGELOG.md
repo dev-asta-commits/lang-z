@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- New standalone binary `langz-lsp`: a Language Server for `.lz` files over stdio.
+  - Full document sync (`didOpen`/`didChange`/`didSave`/`didClose`) with version-gated diagnostics.
+  - Live lex/parse diagnostics from the existing pipeline (no execution); centered ranges with correct
+    0-based line / UTF-16 columns (`convert::LineIndex`).
+  - Hand-written JSON + JSON-RPC framing, so the interpreter keeps **zero runtime dependencies**.
+  - `initialize`/`shutdown`/`exit` lifecycle with correct exit codes; stdout reserved for the protocol.
 - Renamed the print builtin `slay` → `yap`.
 - Builtins `ask(prompt?)` (print an optional prompt, read one line from stdin, `ghost` at end of input)
   and `num(x)` (parse a string or number to a number). The interpreter takes an injectable line

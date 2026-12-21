@@ -11,3 +11,9 @@ license = "MIT"
 [[bin]]
 name = "langz"
 path = "src/main.rs"
+
+# Standalone language server. Its LSP code and any future dependencies stay in
+# this binary target so the interpreter core keeps zero runtime dependencies.
+[[bin]]
+name = "langz-lsp"
+path = "src/bin/langz-lsp.rs"
