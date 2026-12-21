@@ -12,7 +12,7 @@ Resolves every open question in PLAN.md §2 and records other choices. Syntax ch
 
 ## Keywords
 
-- `slay` is a **builtin function**, not a keyword (PLAN.md §2 lists it as a keyword). Reason: the example program calls `slay(fib(i))`, which works as a plain call; a builtin keeps the keyword table small and lets it be used as a first-class value.
+- `yap` is a **builtin function**, not a keyword (PLAN.md §2 lists it as a keyword). Reason: the example program calls `yap(fib(i))`, which works as a plain call; a builtin keeps the keyword table small and lets it be used as a first-class value.
 - `no cap` is a two-word token. A lone `no` stays an identifier, and `no capacity` is identifier `no` followed by `capacity`.
 - Keyword table lives in `src/token.rs` (`KEYWORDS`). A unit test asserts uniqueness.
 

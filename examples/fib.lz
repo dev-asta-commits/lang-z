@@ -8,6 +8,6 @@ vibe fib(n) {
 highkey limit = 10
 lowkey i = 0
 spam i < limit {
-    slay(fib(i))
+    yap(fib(i))
     i = i + 1
 }

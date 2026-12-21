@@ -606,7 +606,7 @@ mod tests {
 
     #[test]
     fn missing_closing_brace_is_located() {
-        let err = parse_err("sus no cap {\n slay(1)\n");
+        let err = parse_err("sus no cap {\n yap(1)\n");
         assert_eq!(err.message, "expected `}` but found end of file");
         assert!(err.span.start >= 21);
     }

@@ -68,7 +68,7 @@ primary     = NUMBER | STRING | "no cap" | "cap" | "ghost" | IDENT
 | `cap`      | false              | `false`        |
 | `ghost`    | nil                | `nil`          |
 
-Builtins (identifiers, not keywords): `slay(...)` prints, `len(s)` counts characters.
+Builtins (identifiers, not keywords): `yap(...)` prints, `len(s)` counts characters.
 
 ## Static constraints (parse time)
 

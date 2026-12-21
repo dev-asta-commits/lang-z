@@ -34,11 +34,11 @@ fn parse_error_categories() {
         "expected a parameter name but found number"
     );
     assert_eq!(
-        parse_msg("sus 1 { slay(1)"),
+        parse_msg("sus 1 { yap(1)"),
         "expected `}` but found end of file"
     );
     assert_eq!(
-        parse_msg("slay(1 2)"),
+        parse_msg("yap(1 2)"),
         "expected `)` or `,` in argument list but found number"
     );
     assert_eq!(parse_msg("bet 1"), "can't `bet` outside a vibe");
@@ -47,7 +47,7 @@ fn parse_error_categories() {
 
 #[test]
 fn render_shows_location_and_caret() {
-    let src = "lowkey x = 1\nlowkey y = (2 + \nslay(y)\n";
+    let src = "lowkey x = 1\nlowkey y = (2 + \nyap(y)\n";
     let err = parse(src).unwrap_err();
     let rendered = err.render("bad.lz", src);
     assert!(rendered.starts_with("oof 💀 "), "{rendered}");
@@ -59,7 +59,7 @@ fn render_shows_location_and_caret() {
 #[test]
 fn render_runtime_uses_bruh_prefix() {
     let mut out = Vec::new();
-    let src = "slay(1 / 0)\n";
+    let src = "yap(1 / 0)\n";
     let err = langz::run_source(src, &mut out).unwrap_err();
     let rendered = err.render("x.lz", src);
     assert!(rendered.starts_with("bruh 💀 can't divide by zero"));

@@ -6,7 +6,7 @@ use crate::span::Span;
 use crate::value::{Builtin, Value};
 use std::io::Write;
 
-pub const BUILTINS: &[(&str, Builtin)] = &[("slay", Builtin::Slay), ("len", Builtin::Len)];
+pub const BUILTINS: &[(&str, Builtin)] = &[("yap", Builtin::Yap), ("len", Builtin::Len)];
 
 pub fn install(globals: &EnvRef) {
     for (name, b) in BUILTINS {
@@ -21,7 +21,7 @@ pub fn call(
     span: Span,
 ) -> Result<Value, LangzError> {
     match builtin {
-        Builtin::Slay => {
+        Builtin::Yap => {
             let line: Vec<String> = args.iter().map(|v| v.to_string()).collect();
             writeln!(out, "{}", line.join(" "))
                 .map_err(|e| LangzError::runtime(format!("couldn't write output: {e}"), span))?;

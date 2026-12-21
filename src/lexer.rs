@@ -360,9 +360,9 @@ mod tests {
 
     #[test]
     fn unterminated_string_error() {
-        let err = tokenize("slay(\"oops").unwrap_err();
+        let err = tokenize("yap(\"oops").unwrap_err();
         assert!(err.message.starts_with("unterminated string"));
-        assert_eq!(err.span.col, 6);
+        assert_eq!(err.span.col, 5);
     }
 
     #[test]

@@ -1,13 +1,13 @@
 lowkey n = 1
 spam n <= 15 {
     sus n % 15 == 0 {
-        slay("FizzBuzz")
+        yap("FizzBuzz")
     } nah sus n % 3 == 0 {
-        slay("Fizz")
+        yap("Fizz")
     } nah sus n % 5 == 0 {
-        slay("Buzz")
+        yap("Buzz")
     } nah {
-        slay(n)
+        yap(n)
     }
     n = n + 1
 }

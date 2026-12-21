@@ -39,7 +39,7 @@ Keywords are slang; semantics are conventional so the MVP stays achievable.
 | `nah`         | else               | `else`                  |
 | `spam`        | while loop         | `while`                 |
 | `yeet`        | break out of loop  | `break`                 |
-| `slay`        | print              | `println!`              |
+| `yap`        | print              | `println!`              |
 | `no cap`      | true               | `true`                  |
 | `cap`         | false              | `false`                 |
 | `ghost`       | nil / null         | `nil`                   |
@@ -57,7 +57,7 @@ vibe fib(n) {
 highkey limit = 10
 lowkey i = 0
 spam i < limit {
-    slay(fib(i))
+    yap(fib(i))
     i = i + 1
 }
 ```
@@ -85,7 +85,7 @@ src/
   value.rs         Value enum (Number, Str, Bool, Ghost, Func, Builtin)
   env.rs           lexical environments (scope chain)
   interpreter.rs   tree-walking evaluator
-  builtins.rs      slay, len (optional), etc.
+  builtins.rs      yap, len (optional), etc.
   error.rs         langzError + pretty reporting (miette or ariadne)
 tests/
   end_to_end.rs    runs examples/*.lz, compares stdout
@@ -179,7 +179,7 @@ Operator precedence (low → high, draft):
 - [x] `langz run <file.lz>` executes file; exit code 0 on success, 1 on error
 - [x] `langz repl` with line-by-line eval; keeps environment across lines; `:quit` command
 - [x] `langz check <file.lz>` parses + reports errors without running
-- [x] Builtin `slay(...)` prints values (space-separated for multiple args)
+- [x] Builtin `yap(...)` prints values (space-separated for multiple args)
 - [x] Builtin `len(x)` for strings (optional but cheap)
 - [x] Pretty error output: header line, `file:line:col`, source line, caret underline, slangy message
 - [x] Choose and integrate `miette` or `ariadne` for diagnostics — decided: neither (custom renderer, see docs/decisions.md)
@@ -217,7 +217,7 @@ Error message tone (example): `oof 💀 expected "}" but found end of file` — 
 - [x] Arithmetic, comparison, logical operators with correct precedence
 - [x] `sus` / `nah`, `spam`, `yeet`
 - [x] Functions (`vibe`), recursion, `bet` return
-- [x] `slay` prints output
+- [x] `yap` prints output
 - [x] Located, readable errors for lex, parse, and runtime failures
 - [x] REPL works with persistent environment
 - [x] `cargo test`, `cargo clippy -D warnings`, `cargo fmt --check` all pass

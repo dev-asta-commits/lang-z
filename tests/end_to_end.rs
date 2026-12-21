@@ -47,7 +47,7 @@ fn runtime_error_exits_one_with_diagnostic() {
     let dir = std::env::temp_dir().join(format!("langz-e2e-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("boom.lz");
-    std::fs::write(&file, "slay(1)\nslay(nope)\n").unwrap();
+    std::fs::write(&file, "yap(1)\nyap(nope)\n").unwrap();
     let out = Command::new(env!("CARGO_BIN_EXE_langz"))
         .arg("run")
         .arg(&file)
@@ -60,7 +60,7 @@ fn runtime_error_exits_one_with_diagnostic() {
         stderr.contains("bruh 💀 undefined variable `nope`"),
         "{stderr}"
     );
-    assert!(stderr.contains("boom.lz:2:6"), "{stderr}");
+    assert!(stderr.contains("boom.lz:2:5"), "{stderr}");
     std::fs::remove_dir_all(&dir).ok();
 }
 

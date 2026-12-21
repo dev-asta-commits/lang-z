@@ -57,12 +57,12 @@ vibe fib(n) {
 highkey limit = 10
 lowkey i = 0
 spam i < limit {
-    slay(fib(i))
+    yap(fib(i))
     i = i + 1
 }
 ```
 
-`slay(...)` prints its arguments separated by spaces. `len(s)` returns the length of a string.
+`yap(...)` prints its arguments separated by spaces. `len(s)` returns the length of a string.
 
 Full grammar: [docs/grammar.md](docs/grammar.md). Design choices: [docs/decisions.md](docs/decisions.md).
 
@@ -74,7 +74,7 @@ Errors show the location and the offending source line:
 bruh 💀 undefined variable `nope`
  --> hello.lz:2:6
   |
-2 | slay(nope)
+2 | yap(nope)
   |      ^^^^
 ```
 

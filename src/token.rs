@@ -144,9 +144,6 @@ mod tests {
         }
         // `no` is not a keyword on its own (it only forms `no cap`).
         assert!(keyword("no").is_none());
-        assert!(
-            keyword("slay").is_none(),
-            "slay is a builtin, not a keyword"
-        );
+        assert!(keyword("yap").is_none(), "yap is a builtin, not a keyword");
     }
 }

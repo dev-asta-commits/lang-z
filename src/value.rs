@@ -23,8 +23,8 @@ pub struct Closure {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Builtin {
-    /// `slay(...)` — print args separated by spaces, followed by a newline.
-    Slay,
+    /// `yap(...)` — print args separated by spaces, followed by a newline.
+    Yap,
     /// `len(s)` — number of characters in a string.
     Len,
 }

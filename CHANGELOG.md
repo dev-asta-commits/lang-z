@@ -8,7 +8,7 @@
 - Tree-walking interpreter: variables (`lowkey`/`highkey`), numbers, strings, booleans, `ghost`,
   arithmetic, comparisons, short-circuit logic, `sus`/`nah`, `spam`/`yeet`, `vibe`/`bet`
   with recursion and closures, call-depth limit.
-- Builtins: `slay` (print), `len` (string length).
+- Builtins: `yap` (print), `len` (string length).
 - Slangy diagnostics with file:line:col, source line and caret.
 - Zero runtime dependencies.
 - Examples: `hello`, `fib`, `fizzbuzz` with `.expected` outputs; end-to-end tests.
