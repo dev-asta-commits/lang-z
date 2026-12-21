@@ -2,7 +2,7 @@
 
 use langz::lexer::tokenize;
 use langz::{parse, Interpreter, LangzError};
-use std::io::{self, BufRead, Write};
+use std::io::{self, Write};
 use std::process::ExitCode;
 
 const USAGE: &str = "\
@@ -110,8 +110,6 @@ fn needs_more_input(err: &LangzError, src: &str) -> bool {
 
 fn repl() -> u8 {
     println!("langz repl — type `:quit` to bounce 👋");
-    let stdin = io::stdin();
-    let mut lines = stdin.lock();
     let mut interp = Interpreter::new(io::stdout());
     let mut buffer = String::new();
 
@@ -125,7 +123,7 @@ fn repl() -> u8 {
         let _ = io::stdout().flush();
 
         let mut line = String::new();
-        match lines.read_line(&mut line) {
+        match io::stdin().read_line(&mut line) {
             Ok(0) => break,
             Ok(_) => {}
             Err(e) => {

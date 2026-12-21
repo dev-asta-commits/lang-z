@@ -19,23 +19,49 @@ enum Flow {
     Return(Value),
 }
 
+/// Source of input lines for `ask`. Returns `Ok(None)` at end of input.
+pub type LineInput = Box<dyn FnMut() -> std::io::Result<Option<String>>>;
+
+/// Reads one line from stdin, without the trailing newline. The stdin lock is
+/// released on return, so the REPL can read lines too.
+pub fn stdin_line() -> std::io::Result<Option<String>> {
+    let mut line = String::new();
+    if std::io::stdin().read_line(&mut line)? == 0 {
+        return Ok(None);
+    }
+    Ok(Some(line.trim_end_matches(['\r', '\n']).to_string()))
+}
+
 pub struct Interpreter<W: Write> {
     globals: EnvRef,
     out: W,
+    input: LineInput,
     depth: usize,
 }
 
 type RResult<T> = Result<T, LangzError>;
 
 impl<W: Write> Interpreter<W> {
+    /// Interpreter that reads `ask` input from stdin.
     pub fn new(out: W) -> Self {
+        Self::with_input(out, Box::new(stdin_line))
+    }
+
+    /// Interpreter with a custom input source (tests, embedding).
+    pub fn with_input(out: W, input: LineInput) -> Self {
         let globals = Env::global();
         builtins::install(&globals);
         Interpreter {
             globals,
             out,
+            input,
             depth: 0,
         }
+    }
+
+    /// Consumes the interpreter and returns its output sink.
+    pub fn into_output(self) -> W {
+        self.out
     }
 
     /// Runs a program in the persistent global scope (the REPL relies on this).
@@ -247,7 +273,7 @@ impl<W: Write> Interpreter<W> {
 
     fn call(&mut self, callee: Value, args: &[Value], span: Span) -> RResult<Value> {
         match callee {
-            Value::Builtin(b) => builtins::call(b, args, &mut self.out, span),
+            Value::Builtin(b) => builtins::call(b, args, &mut self.out, &mut self.input, span),
             Value::Func(closure) => {
                 let def = Rc::clone(&closure.def);
                 builtins::expect_arity(&def.name, def.params.len(), args.len(), span)?;

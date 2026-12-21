@@ -81,3 +81,26 @@ fn help_and_check() {
         .unwrap();
     assert!(check.status.success());
 }
+
+#[test]
+fn run_reads_user_input_from_stdin() {
+    use std::io::Write;
+    use std::process::Stdio;
+    let dir = std::env::temp_dir().join(format!("langz-input-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("greet.lz");
+    std::fs::write(&file, "lowkey n = num(ask(\"how old? \"))\nyap(n * 2)\n").unwrap();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_langz"))
+        .arg("run")
+        .arg(&file)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child.stdin.take().unwrap().write_all(b"21\n").unwrap();
+    let out = child.wait_with_output().unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "how old? 42\n");
+    std::fs::remove_dir_all(&dir).ok();
+}

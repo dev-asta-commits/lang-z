@@ -16,6 +16,12 @@ Resolves every open question in PLAN.md §2 and records other choices. Syntax ch
 - `no cap` is a two-word token. A lone `no` stays an identifier, and `no capacity` is identifier `no` followed by `capacity`.
 - Keyword table lives in `src/token.rs` (`KEYWORDS`). A unit test asserts uniqueness.
 
+## Input
+
+- `ask` and `num` are builtins, not new keywords. `ask` reads from stdin one line at a time (no lock is held between calls, so the REPL can read too).
+- `Interpreter::with_input` takes an injectable line source; tests use it so they never touch real stdin.
+- `num` is strict: trims whitespace, rejects `inf`/`NaN` and anything that isn't a number.
+
 ## Semantics
 
 - Equality never errors. Values of different types are simply unequal (`1 == "1"` is `cap`).

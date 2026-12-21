@@ -68,7 +68,11 @@ primary     = NUMBER | STRING | "no cap" | "cap" | "ghost" | IDENT
 | `cap`      | false              | `false`        |
 | `ghost`    | nil                | `nil`          |
 
-Builtins (identifiers, not keywords): `yap(...)` prints, `len(s)` counts characters.
+Builtins (identifiers, not keywords):
+- `yap(...)` prints its args space-separated, then a newline.
+- `len(s)` counts characters in a string.
+- `ask()` / `ask(prompt)` prints the optional prompt (no newline), reads one line from stdin, returns it as a string without the newline; `ghost` at end of input.
+- `num(x)` converts a string (trimmed) to a finite number; a number passes through; anything else is a runtime error.
 
 ## Static constraints (parse time)
 

@@ -27,6 +27,10 @@ pub enum Builtin {
     Yap,
     /// `len(s)` — number of characters in a string.
     Len,
+    /// `ask(prompt?)` — read one line from input (string, or `ghost` at end of input).
+    Ask,
+    /// `num(x)` — convert a string (or number) to a number, or runtime error.
+    Num,
 }
 
 impl Value {

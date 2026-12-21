@@ -63,6 +63,12 @@ spam i < limit {
 ```
 
 `yap(...)` prints its arguments separated by spaces. `len(s)` returns the length of a string.
+`ask(prompt?)` reads a line of user input (`ghost` at end of input); `num(x)` turns text into a number.
+
+```langz
+lowkey age = num(ask("how old? "))
+yap("in 10 years you'll be", age + 10)
+```
 
 Full grammar: [docs/grammar.md](docs/grammar.md). Design choices: [docs/decisions.md](docs/decisions.md).
 
