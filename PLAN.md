@@ -3,7 +3,8 @@
 A small, interpreted, Gen‑Z‑flavored programming language implemented in Rust.
 Keywords are slang; semantics are conventional so the MVP stays achievable.
 
-> Status: planning only. No application code exists yet.
+> Status: MVP complete (M0–M7 shipped as v0.1.0). Post-MVP work is tracked in CHANGELOG.md
+> under **Unreleased**.
 
 ---
 

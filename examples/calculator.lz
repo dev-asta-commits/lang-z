@@ -1,0 +1,21 @@
+// A tiny calculator: asks for two numbers and an operation, then prints the result.
+yap("== langz calculator ==")
+lowkey a = num(ask("first number: "))
+lowkey b = num(ask("second number: "))
+lowkey op = ask("operation (+ - * / %): ")
+
+sus (op == "/" || op == "%") && b == 0 {
+    yap("oof 💀 can't divide by zero")
+} nah sus op == "+" {
+    yap(a + b)
+} nah sus op == "-" {
+    yap(a - b)
+} nah sus op == "*" {
+    yap(a * b)
+} nah sus op == "/" {
+    yap(a / b)
+} nah sus op == "%" {
+    yap(a % b)
+} nah {
+    yap("unknown operation: " + op)
+}

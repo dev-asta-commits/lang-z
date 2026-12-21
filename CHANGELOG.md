@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Renamed the print builtin `slay` → `yap`.
+- Builtins `ask(prompt?)` (print an optional prompt, read one line from stdin, `ghost` at end of input)
+  and `num(x)` (parse a string or number to a number). The interpreter takes an injectable line
+  source so tests never touch real stdin.
+- Example: `examples/calculator.lz` (interactive `ask`/`num` demo).
+- Docs: README tour, `docs/grammar.md`, and `docs/decisions.md` cover the new builtins.
+
 ## 0.1.0 — MVP
 
 - CLI: `langz run <file>`, `langz check <file>`, `langz lex <file>`, `langz repl`, `--help`, `--version`.

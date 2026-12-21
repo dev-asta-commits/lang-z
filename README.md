@@ -71,6 +71,7 @@ yap("in 10 years you'll be", age + 10)
 ```
 
 Full grammar: [docs/grammar.md](docs/grammar.md). Design choices: [docs/decisions.md](docs/decisions.md).
+Editor integration (planned): [LSP.md](LSP.md).
 
 ## Errors
 
@@ -85,3 +86,10 @@ bruh 💀 undefined variable `nope`
 ```
 
 Lex and parse errors start with `oof 💀`; runtime errors start with `bruh 💀`.
+
+## Editor setup (LSP)
+
+`langz-lsp` is a planned standalone language server for `.lz` files (live
+lex/parse diagnostics over stdio). It is **not implemented yet** — see
+[LSP.md](LSP.md) for the design and milestones. When it lands, an editor points
+its LSP client at the `langz-lsp` binary for language id `langz` with `.lz` files.
