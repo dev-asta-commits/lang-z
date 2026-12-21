@@ -1,0 +1,13 @@
+vibe fib(n) {
+    sus n < 2 {
+        bet n
+    }
+    bet fib(n - 1) + fib(n - 2)
+}
+
+highkey limit = 10
+lowkey i = 0
+spam i < limit {
+    slay(fib(i))
+    i = i + 1
+}

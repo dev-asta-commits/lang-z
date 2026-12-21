@@ -1,0 +1,13 @@
+lowkey n = 1
+spam n <= 15 {
+    sus n % 15 == 0 {
+        slay("FizzBuzz")
+    } nah sus n % 3 == 0 {
+        slay("Fizz")
+    } nah sus n % 5 == 0 {
+        slay("Buzz")
+    } nah {
+        slay(n)
+    }
+    n = n + 1
+}

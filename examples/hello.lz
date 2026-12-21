@@ -1,0 +1,4 @@
+// the classic first program
+slay("yo, langz is lowkey bussin")
+highkey greeting = "hello"
+slay(greeting + ", world", 1 + 1)

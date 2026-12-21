@@ -1,0 +1,13 @@
+[package]
+name = "langz"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny interpreted, Gen-Z-flavored programming language"
+license = "MIT"
+
+# Zero runtime dependencies on purpose (see docs/decisions.md).
+[dependencies]
+
+[[bin]]
+name = "langz"
+path = "src/main.rs"
